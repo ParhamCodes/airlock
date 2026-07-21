@@ -1,0 +1,23 @@
+name: "Airlock"
+description: "See what each pull request grants your CI: new third-party actions, permission escalations, dangerous triggers, and secret exposure, mapped in the PR."
+author: "Parham"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  github-token:
+    description: "Token used to read the pull request and post the comment."
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: "Fail the check when findings are present: none | high | any."
+    required: false
+    default: "none"
+outputs:
+  high:
+    description: "Number of high-severity trust changes found."
+  total:
+    description: "Total number of findings."
+runs:
+  using: "node20"
+  main: "dist/index.js"

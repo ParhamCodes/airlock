@@ -1,0 +1,16 @@
+{
+  "name": "airlock-ci",
+  "version": "0.1.0",
+  "description": "See what each pull request grants your CI: new third-party actions, permission escalations, dangerous triggers, and secret exposure, mapped and diffed right in the PR.",
+  "type": "module",
+  "bin": {"airlock": "src/cli.ts"},
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "esbuild src/action.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/index.js",
+    "test": "node --import tsx --test src/*.test.ts"
+  },
+  "keywords": ["github-actions", "security", "supply-chain", "ci", "permissions", "pinning", "pull-request"],
+  "license": "MIT",
+  "dependencies": {"@actions/core": "^1.11.1", "@actions/github": "^6.0.0", "yaml": "^2.6.1"},
+  "devDependencies": {"@types/node": "^22.9.0", "esbuild": "^0.24.0", "tsx": "^4.19.2", "typescript": "^5.7.2"}
+}
