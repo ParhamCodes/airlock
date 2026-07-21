@@ -31461,7 +31461,7 @@ function renderPrComment(reports, opts = {}) {
   const c = { high: 0, medium: 0, low: 0 };
   for (const r of reports) for (const f of r.findings) c[f.severity]++;
   const total = c.high + c.medium + c.low;
-  const out = [MARKER, "## \u{1F510} Airlock \u2014 CI trust surface", ""];
+  const out = [MARKER, "## \u{1F510} Airlock: CI trust surface", ""];
   if (total === 0) {
     out.push("\u2705 This PR touches workflow files but introduces no new trust or privilege risk.", "", FOOTER);
     return out.join("\n");

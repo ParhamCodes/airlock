@@ -6,6 +6,8 @@ Airlock reads the workflow files a PR changes and comments with a map of the new
 
 ![License](https://img.shields.io/badge/license-MIT-0f6b4f?style=flat-square) ![GitHub Action](https://img.shields.io/badge/type-GitHub_Action-33415c?style=flat-square) ![No SaaS](https://img.shields.io/badge/backend-none-7d3c98?style=flat-square)
 
+![Airlock comment on a pull request](assets/airlock-demo.png)
+
 ## The problem
 
 One line in a `.github/workflows` file can hand your repository secrets to a third party, give a token write access, or make CI run untrusted code from a fork. In a diff these look harmless. The `tj-actions/changed-files` compromise in 2025 leaked secrets from thousands of repositories through exactly this blind spot.
@@ -25,17 +27,7 @@ It draws the change as a trust map so the new edges are obvious at a glance.
 
 ## Example
 
-A PR flips `pull_request` to `pull_request_target`, broadens permissions, and adds an unpinned vendor action that reads two secrets. Airlock comments:
-
-> **5 findings** · 🔴 5 high
->
-> | | Finding |
-> |--|--|
-> | 🔴 | **Dangerous trigger `pull_request_target` added** — runs with write access and secrets even for fork PRs. |
-> | 🔴 | **New third-party action `some-vendor/deploy-action@v3` is not pinned** — the code it runs can change at any time. |
-> | 🔴 | **Workflow now grants write access to `contents`** — a broader token widens the blast radius of a compromised step. |
-> | 🔴 | **Workflow now grants write access to `id-token`** — enables cloud OIDC federation from CI. |
-> | 🔴 | **Secrets reachable by third-party code in job `publish`** — `NPM_TOKEN`, `AWS_ACCESS_KEY_ID` sit in a job that runs a third-party action. |
+A PR flips `pull_request` to `pull_request_target`, broadens permissions, and adds an unpinned vendor action that reads two secrets. Airlock posts the comment shown at the top of this page, and renders the change as a trust map that GitHub draws natively in the pull request:
 
 ```mermaid
 graph LR

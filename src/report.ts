@@ -82,7 +82,7 @@ function body(before:WorkflowModel|undefined, after:WorkflowModel, findings:Find
   return out
 }
 export function renderMarkdown(before:WorkflowModel|undefined, after:WorkflowModel, findings:Finding[], opts:{owner?:string,file?:string}={}):string{
-  const out=["## 🔐 Airlock — CI trust surface"]
+  const out=["## 🔐 Airlock: CI trust surface"]
   if(opts.file)out.push(`\`${opts.file}\``)
   out.push("", ...body(before, after, findings, opts.owner), FOOTER)
   return out.join("\n")
@@ -91,7 +91,7 @@ export function renderPrComment(reports:FileReport[], opts:{owner?:string}={}):s
   const c:Record<Severity,number>={high:0,medium:0,low:0}
   for(const r of reports)for(const f of r.findings)c[f.severity]++
   const total=c.high+c.medium+c.low
-  const out=[MARKER, "## 🔐 Airlock — CI trust surface", ""]
+  const out=[MARKER, "## 🔐 Airlock: CI trust surface", ""]
   if(total===0){
     out.push("✅ This PR touches workflow files but introduces no new trust or privilege risk.", "", FOOTER)
     return out.join("\n")
